@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #F59E0B;
+  --mint: #10B981;
+  --surface: #FFFFFF;
+  --canvas: #F5F7FB;
+  --obsidian: #0F172A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif;
+  background: radial-gradient(circle at 12% 14%, #E0E7FF 0%, #EEF2FF 36%, #F5F7FB 100%);
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.45);
+}
+
+/* Subtle SaaS staggered entrance animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-enter {
+  animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.delay-1 { animation-delay: 0.04s; }
+.delay-2 { animation-delay: 0.09s; }
+.delay-3 { animation-delay: 0.14s; }
+.delay-4 { animation-delay: 0.19s; }
+
+/* Card lift micro-interaction */
+.interactive-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.interactive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -10px rgba(79, 70, 229, 0.12);
+}
+
+/* Concentric decorative rings matching screenshot program & reminder cards */
+.card-rings {
+  position: relative;
+  overflow: hidden;
+}
+.card-rings::before,
+.card-rings::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  pointer-events: none;
+}
+.card-rings::before {
+  width: 112px;
+  height: 112px;
+  top: -28px;
+  right: -24px;
+}
+.card-rings::after {
+  width: 168px;
+  height: 168px;
+  top: -56px;
+  right: -52px;
+}
+
+/* Tooltip styling for icon-only sidebar & buttons */
+.has-tooltip {
+  position: relative;
+}
+.has-tooltip .tooltip-label {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 60;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+}
+.has-tooltip:hover .tooltip-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Medication pill hover */
+.med-pill {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+.med-pill:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.14);
+  filter: brightness(0.98);
+}
+
+/* Drawer & Modal transitions */
+.modal-backdrop {
+  transition: opacity 0.22s ease;
+}
+.drawer-panel {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}

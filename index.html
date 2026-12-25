@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heroes Health — Personal Health Dashboard</title>
+  <meta name="description" content="An interactive personal health dashboard template with sample medications, appointments, and activity trends." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex items-center justify-center p-0 sm:p-3 lg:p-5">
+
+  <!-- Main Dashboard Frame (1:1 Visual Clone Proportions) -->
+  <div id="appShell" class="w-full max-w-[1440px] lg:h-[calc(100vh-2.5rem)] min-h-screen lg:min-h-0 bg-[#F5F7FB] sm:rounded-[28px] shadow-float border border-white/80 flex flex-col lg:flex-row overflow-hidden relative">
+
+    <!-- Mobile Topbar Header (< lg) -->
+    <div class="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-200/80 sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" type="button" class="w-10 h-10 rounded-xl bg-obsidian text-white flex items-center justify-center hover:bg-slate-800 transition" aria-label="Open navigation menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-brand-600 text-white font-extrabold text-xs flex items-center justify-center tracking-tight">HR+</span>
+          <span class="font-bold text-slate-900 text-base">Heroes Health</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="mobileNotifBtn" type="button" class="relative w-10 h-10 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-brand-50 hover:text-brand-600 transition" aria-label="Notifications">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="mobileNotifDot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent-500 ring-2 ring-white"></span>
+        </button>
+        <button id="mobileAvatarBtn" type="button" class="relative w-9 h-9 rounded-full overflow-hidden ring-2 ring-brand-200" aria-label="Profile menu">
+          <img id="mobileUserAvatar" src="./images/avatars/user.jpg" alt="Clara" class="w-full h-full object-cover" onerror="window.handleImgError(this, 'CL')" />
+        </button>
+      </div>
+    </div>
+
+    <!-- LEFT RAIL COLUMN (Desktop: Avatar on Top + Floating Dark Obsidian Pill Sidebar) -->
+    <aside class="hidden lg:flex flex-col items-center py-6 pl-6 pr-3 shrink-0 select-none z-20">
+      <!-- Top-Left Circular User Profile Avatar (1:1 Position) -->
+      <div class="relative mb-5">
+        <button id="desktopProfileBtn" type="button" class="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-white shadow-card hover:ring-brand-500 transition focus:outline-none" aria-label="Open profile menu">
+          <img id="desktopUserAvatar" src="./images/avatars/user.jpg" alt="Clara" class="w-full h-full object-cover" onerror="window.handleImgError(this, 'CL')" />
+        </button>
+        <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-mint-500 ring-2 ring-[#F5F7FB]" title="Online"></span>
+      </div>
+
+      <!-- Floating Dark Obsidian Pill Rail (1:1 Shape & Icon Stack) -->
+      <nav class="flex-1 w-[58px] bg-obsidian rounded-[30px] py-5 flex flex-col items-center justify-between shadow-float" aria-label="Main navigation">
+        <!-- Custom SVG Brand Logo (HR+) -->
+        <button type="button" data-nav="dashboard" class="nav-trigger flex flex-col items-center justify-center group focus:outline-none" title="Heroes Health">
+          <svg width="34" height="24" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Heroes Health Logo">
+            <text x="1" y="18" fill="#FFFFFF" font-family="Plus Jakarta Sans Variable, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.5">HR</text>
+            <path d="M31 12V18M28 15H34" stroke="#818CF8" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Primary Nav Icons -->
+        <div class="flex flex-col items-center gap-4 my-auto">
+          <button type="button" data-nav="dashboard" class="nav-trigger has-tooltip w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" aria-label="Dashboard">
+            <i data-lucide="layout-grid" class="w-[18px] h-[18px]"></i>
+            <span class="tooltip-label">Overview</span>
+          </button>
+
+          <button type="button" data-nav="schedule" class="nav-trigger has-tooltip w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" aria-label="Appointments & Schedule">
+            <i data-lucide="calendar-days" class="w-[18px] h-[18px]"></i>
+            <span class="tooltip-label">Appointments</span>
+          </button>
+
+          <button type="button" data-nav="doctors" class="nav-trigger has-tooltip w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" aria-label="Doctors & Specialists">
+            <i data-lucide="stethoscope" class="w-[18px] h-[18px]"></i>
+            <span class="tooltip-label">Specialists</span>
+          </button>
+
+          <button type="button" data-nav="notifications" class="nav-trigger has-tooltip relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" aria-label="Notifications">
+            <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
+            <span id="sidebarNotifDot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-brand-400 ring-2 ring-obsidian"></span>
+            <span class="tooltip-label">Notifications</span>
+          </button>
+
+          <button type="button" data-nav="settings" class="nav-trigger has-tooltip w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200" aria-label="Settings">
+            <i data-lucide="settings" class="w-[18px] h-[18px]"></i>
+            <span class="tooltip-label">Settings</span>
+          </button>
+        </div>
+
+        <!-- Bottom Action (Reset / Sign Out Demo) -->
+        <button id="sidebarResetBtn" type="button" class="has-tooltip w-10 h-10 rounded-full text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition" aria-label="Reset Demo Data">
+          <i data-lucide="log-out" class="w-[18px] h-[18px]"></i>
+          <span class="tooltip-label">Reset Demo Data</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- CENTER WORKSPACE COLUMN (Sticky Topbar + Independent Scrollable Content) -->
+    <main class="flex-1 flex flex-col min-w-0 lg:h-full overflow-hidden">
+      <!-- Sticky Topbar (1:1 Greeting + Search Pill + Quick Actions) -->
+      <header class="sticky top-0 z-20 bg-[#F5F7FB]/95 backdrop-blur-md px-4 sm:px-6 lg:px-7 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 id="topbarGreeting" class="text-[22px] font-bold tracking-tight text-slate-900 leading-tight">Hey, Clara!</h1>
+            <span id="topbarBreadcrumb" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-100">Overview</span>
+          </div>
+          <p id="topbarSubtitle" class="text-[13px] text-slate-500 mt-0.5">Explore your health dashboard with sample data.</p>
+        </div>
+
+        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+          <!-- Global Search Pill (1:1 Style) -->
+          <div class="relative flex-1 sm:w-64 md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="globalSearchInput" type="text" placeholder="Search medications, doctors..." class="w-full pl-10 pr-8 py-2.5 rounded-full bg-white border border-slate-200/90 text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15 transition shadow-sm" autocomplete="off" />
+            <button id="clearGlobalSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Clear search">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+            <!-- Instant Global Search Results Dropdown -->
+            <div id="globalSearchDropdown" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-float border border-slate-200/80 py-2 z-50 max-h-72 overflow-y-auto"></div>
+          </div>
+
+          <!-- Topbar Notification Dropdown Trigger -->
+          <div class="relative hidden sm:block">
+            <button id="topbarNotifBtn" type="button" class="relative w-10 h-10 rounded-full bg-white border border-slate-200/90 text-slate-600 hover:text-brand-600 hover:border-brand-200 flex items-center justify-center transition shadow-sm" aria-label="Open notifications">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="topbarNotifCount" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#F5F7FB]">3</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Main View Container -->
+      <div id="mainScrollArea" class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-7 pb-8 space-y-5">
+        <noscript>Enable JavaScript to use this dashboard demo.</noscript>
+        <div id="viewRoot"></div>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR PANEL (Pure White #FFFFFF, 1:1 Layout on Overview, Independent Scroll) -->
+    <aside id="rightPanel" class="w-full xl:w-[356px] lg:w-[320px] shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-slate-200/60 lg:h-full overflow-y-auto p-5 sm:p-6 flex flex-col gap-6">
+      <!-- 1. Two Side-by-Side Program Cards -->
+      <section aria-label="Active Health Programs">
+        <div id="programCardsGrid" class="grid grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <!-- 2. Interactive Calendar Strip & Appointments -->
+      <section aria-label="Calendar and Upcoming Appointments" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="calendarMonthLabel" class="text-[17px] font-bold text-slate-900 tracking-tight">December 2026</h2>
+          <div class="flex items-center gap-1.5">
+            <button id="calPrevBtn" type="button" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center transition" aria-label="Previous week">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="calNextBtn" type="button" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center transition" aria-label="Next week">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 7-Day Horizontal Strip -->
+        <div id="calendarDaysStrip" class="grid grid-cols-7 gap-1 text-center"></div>
+
+        <!-- Appointments for Selected Day / Upcoming -->
+        <div class="pt-1 space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="appointmentsSubLabel" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Scheduled Visits</span>
+            <button id="toggleAllVisitsBtn" type="button" class="text-[11px] font-semibold text-brand-600 hover:text-brand-700 transition">Show all</button>
+          </div>
+          <div id="rightAppointmentsList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 3. Bottom Reminder / Book Appointment Card (1:1 Mint Green Card) -->
+      <section class="mt-auto pt-1" aria-label="Appointment Reminder">
+        <div class="card-rings rounded-[22px] bg-mint-100/80 border border-mint-200/70 p-5 flex flex-col justify-between min-h-[168px] interactive-card">
+          <div class="flex items-start justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-600">REMINDER</span>
+            <span class="w-9 h-9 rounded-full bg-white/75 backdrop-blur-sm text-slate-800 flex items-center justify-center shadow-sm">
+              <i data-lucide="stethoscope" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-5 flex items-end justify-between gap-3">
+            <div>
+              <h3 class="text-[15px] font-bold text-slate-900 leading-snug">Scheduled appointment with a therapist</h3>
+              <p class="text-[12px] text-slate-600 mt-1.5">You can book an appointment here.</p>
+            </div>
+            <button id="quickBookBtn" type="button" class="shrink-0 w-10 h-10 rounded-full bg-obsidian text-white hover:bg-brand-600 flex items-center justify-center transition-all shadow-md" aria-label="Book appointment">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= DROPDOWNS & OVERLAYS ================= -->
+
+    <!-- Profile Dropdown -->
+    <div id="profileDropdown" class="hidden fixed sm:absolute top-16 left-4 lg:top-[76px] lg:left-6 w-64 bg-white rounded-2xl shadow-float border border-slate-200/80 p-3 z-50 animate-enter">
+      <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+        <img id="dropdownAvatar" src="./images/avatars/user.jpg" alt="Clara" class="w-10 h-10 rounded-full object-cover" onerror="window.handleImgError(this, 'CL')" />
+        <div class="min-w-0">
+          <p id="dropdownUserName" class="text-sm font-bold text-slate-900 truncate">Clara Dawson</p>
+          <p id="dropdownUserEmail" class="text-xs text-slate-500 truncate">clara.dawson@example.com</p>
+        </div>
+      </div>
+      <div class="py-1.5 space-y-0.5 text-[13px]">
+        <button type="button" data-profile-action="settings" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+          <i data-lucide="user-cog" class="w-4 h-4"></i> Health Profile & Goals
+        </button>
+        <button type="button" data-profile-action="schedule" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i> My Appointments
+        </button>
+        <button type="button" data-profile-action="reset" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Default Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div id="notifDropdown" class="hidden fixed sm:absolute top-16 right-4 lg:right-[380px] w-80 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-float border border-slate-200/80 z-50 overflow-hidden animate-enter">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-bold text-slate-900">Notifications</h3>
+          <span id="notifDropdownBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-700">3 new</span>
+        </div>
+        <button id="markAllReadDropdownBtn" type="button" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Mark all read</button>
+      </div>
+      <div id="notifDropdownList" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+      <div class="p-2.5 bg-slate-50 border-t border-slate-100 text-center">
+        <button id="viewAllNotifsBtn" type="button" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Open Notification Center →</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] z-50 lg:hidden">
+      <div class="w-72 max-w-[82vw] h-full bg-obsidian text-white p-5 flex flex-col justify-between shadow-2xl">
+        <div>
+          <div class="flex items-center justify-between pb-5 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-brand-600 font-extrabold text-sm flex items-center justify-center">HR+</span>
+              <div>
+                <p class="font-bold text-sm leading-tight">Heroes Health</p>
+                <p class="text-[11px] text-slate-400">Personal Care Hub</p>
+              </div>
+            </div>
+            <button id="closeMobileDrawerBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Close menu">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="mt-5 space-y-1.5">
+            <button type="button" data-nav="dashboard" class="mobile-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i> Overview
+            </button>
+            <button type="button" data-nav="schedule" class="mobile-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+              <i data-lucide="calendar-days" class="w-4 h-4"></i> Appointments
+            </button>
+            <button type="button" data-nav="doctors" class="mobile-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+              <i data-lucide="stethoscope" class="w-4 h-4"></i> Specialists
+            </button>
+            <button type="button" data-nav="notifications" class="mobile-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+              <i data-lucide="bell" class="w-4 h-4"></i> Notifications
+            </button>
+            <button type="button" data-nav="settings" class="mobile-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+              <i data-lucide="settings" class="w-4 h-4"></i> Settings
+            </button>
+          </div>
+        </div>
+        <button id="mobileResetBtn" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm text-rose-300 hover:bg-white/10 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Demo Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Reusable Modal Container -->
+    <div id="modalBackdrop" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] z-50 flex items-center justify-center p-4 modal-backdrop">
+      <div id="modalDialog" class="bg-white rounded-[24px] shadow-2xl border border-slate-200/80 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-enter" role="dialog" aria-modal="true">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 id="modalTitle" class="text-base font-bold text-slate-900">Modal</h3>
+          <button id="modalCloseBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="Close modal">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="modalBody" class="p-6 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- Slide-Over Detail Drawer -->
+    <div id="detailDrawerBackdrop" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 flex justify-end">
+      <div id="detailDrawerPanel" class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col drawer-panel animate-enter">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 id="drawerTitle" class="text-base font-bold text-slate-900">Record Details</h3>
+          <button id="drawerCloseBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="Close drawer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="drawerBody" class="p-6 flex-1 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- Floating Hover Tooltip for Medication Timeline Pills -->
+    <div id="medTooltip" class="hidden fixed z-50 pointer-events-none bg-obsidian text-white rounded-xl px-3.5 py-2.5 shadow-float text-xs max-w-[230px]"></div>
+
+    <!-- Toast Notification Stack -->
+    <div id="toastStack" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+  </div>
+</body>
+</html>

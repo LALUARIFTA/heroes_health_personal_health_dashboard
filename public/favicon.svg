@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Heroes Health">
+  <rect width="64" height="64" rx="16" fill="#0F172A"/>
+  <path d="M10 38V24m9 14V24m-9 7h9m6 7V24h6a4 4 0 0 1 0 8h-6m5 0 6 6" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M48 25v14m-7-7h14" stroke="#818CF8" stroke-linecap="round" stroke-width="4"/>
+</svg>
