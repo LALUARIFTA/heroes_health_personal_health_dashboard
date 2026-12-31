@@ -1,6 +1,6 @@
 # Heroes Health — Personal Health Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template dashboard kesehatan responsif berbasis HTML, JavaScript, Tailwind CSS, dan Chart.js. Demo bisa dibuka tanpa akun dan tidak memerlukan backend atau API key.
 
